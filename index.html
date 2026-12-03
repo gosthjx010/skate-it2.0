@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<title>SKATE IT! 2.0</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap');
+:root{--orange:#ff642d;--acid:#c7ff35;--paper:#e9e5dc;--ink:#171717;--grip:#c7ff35}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font-family:'Space Mono',monospace;background-image:radial-gradient(#ffffff12 1px,transparent 1px);background-size:5px 5px}
+.app{max-width:1000px;min-height:100svh;margin:auto;padding:16px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--paper);padding:10px 0 15px}
+.logo{font:42px Anton;color:var(--orange);text-shadow:3px 3px var(--paper);line-height:.9}.logo small{display:block;font:9px 'Space Mono';letter-spacing:3px;color:var(--paper);text-shadow:none;margin-top:8px}
+.stamp{border:1px solid var(--acid);color:var(--acid);font-size:10px;padding:8px;transform:rotate(3deg)}
+.hero{padding:42px 0 20px;position:relative}.kicker{font-size:10px;letter-spacing:3px;color:var(--acid)}
+h1{font:clamp(58px,14vw,112px)/.84 Anton;margin:14px 0}h1 span{display:block;color:var(--orange);text-shadow:4px 4px var(--paper)}
+.desc{font-size:11px;line-height:1.8;color:#c7c1b7;max-width:520px}.sticker{position:absolute;right:5%;top:35px;border:3px solid var(--acid);border-radius:50%;width:75px;height:75px;display:grid;place-items:center;text-align:center;color:var(--acid);font:20px Anton;transform:rotate(12deg)}
+.grit{height:8px;margin:22px 0;background:repeating-linear-gradient(90deg,#777 0 2px,#333 2px 4px)}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
+button{font:inherit;cursor:pointer}.menu{border:0;background:var(--paper);color:var(--ink);padding:18px 12px;text-align:left;font:23px Anton;min-height:70px;position:relative}
+.menu:after{content:'↗';position:absolute;right:12px;bottom:9px;color:var(--orange);font:16px monospace}.menu:hover{background:var(--orange);box-shadow:4px 4px var(--acid)}
+.panel{display:none;border:2px solid var(--paper);padding:16px;margin:12px 0 24px;background:#202020}.panel.active{display:block}
+.panelhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff44;padding-bottom:12px;margin-bottom:15px;gap:10px}
+h2{font:34px Anton;color:var(--orange);margin:0}.back,.secondary{background:transparent;color:var(--acid);border:1px solid var(--acid);padding:8px 10px;font-size:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.card{background:#292929;border:1px solid #777;padding:13px}.card b{display:block;color:var(--acid);font:22px Anton}.card p{font-size:10px;line-height:1.6;color:#c8c2b8}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.stat{background:#303030;padding:10px;flex:1;min-width:85px}.stat strong{display:block;color:var(--acid);font:26px Anton}.stat small{font-size:9px}
+.playbox{text-align:center;border:2px dashed var(--orange);padding:20px;background:#171717}.trickname{font:clamp(40px,9vw,70px) Anton;color:var(--acid);margin:14px 0}.score{font:42px Anton;color:var(--orange)}
+.big{background:var(--acid);border:0;padding:12px 18px;font:22px Anton;margin:5px;color:#171717}
+.mission{padding:12px 0;border-bottom:1px solid #ffffff33;font-size:10px;display:flex;justify-content:space-between;gap:8px}
+.tag{display:inline-block;border:1px solid var(--orange);color:var(--orange);padding:3px 5px;font-size:9px}
+input{background:#111;color:white;border:1px solid #777;padding:9px}
+footer{margin-top:auto;border-top:1px solid #ffffff44;padding:14px 0 4px;color:#888;font-size:9px;display:flex;justify-content:space-between}
+@media(min-width:700px){nav{grid-template-columns:repeat(3,1fr)}.hero{padding-top:55px}}
+</style>
+</head>
+<body><div class="app">
+<header><div class="logo">SKATE IT!<small>STREET CULTURE / EST. 2004</small></div><div class="stamp">VERSION 2.0<br>REBUILD</div></header>
+<main>
+<section class="hero" id="home"><div class="kicker">NO RULES. JUST STYLE.</div><h1>OWN THE <span>STREET.</span></h1><p class="desc">Tu calle. Tus trucos. Tu estilo. Construye tu leyenda sobre cuatro ruedas.</p><div class="sticker">GO<br>SKATE!</div><div class="grit"></div>
+<nav>
+<button class="menu" onclick="show('play')">PLAY</button><button class="menu" onclick="show('missions')">MISSIONS</button>
+<button class="menu" onclick="show('school')">SKATE SCHOOL</button><button class="menu" onclick="show('tricks')">TRICK INDEX</button>
+<button class="menu" onclick="show('achievements')">ACHIEVEMENTS</button><button class="menu" onclick="show('customize')">CUSTOMIZE</button>
+</nav></section>
+<section class="panel" id="play"><div class="panelhead"><h2>FREE SKATE</h2><button class="back" onclick="home()">← MENU</button></div>
+<div class="stats"><div class="stat"><strong id="score">0</strong><small>SCORE</small></div><div class="stat"><strong id="mult">x1</strong><small>MULTIPLIER</small></div><div class="stat"><strong id="landed">0</strong><small>LANDINGS</small></div></div>
+<div class="playbox"><div class="kicker">NEXT TRICK</div><div class="trickname" id="trick">OLLIE</div><div id="status">Listo para patinar.</div><p><button class="big" onclick="land()">LAND IT!</button> <button class="secondary" onclick="bail()">BAIL</button></p><button class="secondary" onclick="next()">NEW TRICK ↻</button></div>
+<p class="desc">Esta primera versión usa botones para probar el juego. El sensor real se añadirá después y no marcará trucos automáticamente como buenos.</p></section>
+<section class="panel" id="missions"><div class="panelhead"><h2>MISSIONS</h2><button class="back" onclick="home()">← MENU</button></div><div class="stats"><div class="stat"><strong id="xp">0</strong><small>XP</small></div><div class="stat"><strong id="rank">ROOKIE</strong><small>RANK</small></div></div>
+<div class="mission"><span>Completa 3 aterrizajes <span class="tag">+150 XP</span></span><b id="m1">0/3</b></div><div class="mission"><span>Haz una racha de 3 <span class="tag">+200 XP</span></span><b id="m2">0/3</b></div><div class="mission"><span>Prueba 5 trucos distintos <span class="tag">+250 XP</span></span><b id="m3">0/5</b></div></section>
+<section class="panel" id="school"><div class="panelhead"><h2>SKATE SCHOOL</h2><button class="back" onclick="home()">← MENU</button></div><div class="cards"><div class="card"><b>OLLIE</b><p>Truco fundamental. Aprende el salto antes de pasar a trucos más difíciles.</p><span class="tag">BASIC</span></div><div class="card"><b>KICKFLIP</b><p>Un giro de tabla. Practica con calma y domina primero el ollie.</p><span class="tag">MID</span></div><div class="card"><b>SHUVIT</b><p>La tabla gira horizontalmente.</p><span class="tag">MID</span></div><div class="card"><b>TRE FLIP</b><p>Combina un giro de 360° con un kickflip.</p><span class="tag">PRO</span></div></div></section>
+<section class="panel" id="tricks"><div class="panelhead"><h2>TRICK INDEX</h2><button class="back" onclick="home()">← MENU</button></div><div class="cards" id="list"></div></section>
+<section class="panel" id="achievements"><div class="panelhead"><h2>ACHIEVEMENTS</h2><button class="back" onclick="home()">← MENU</button></div><div class="cards"><div class="card"><b>FIRST LANDING</b><p>Primer aterrizaje válido.</p><span class="tag" id="a1">LOCKED</span></div><div class="card"><b>COMBO x3</b><p>Encadena tres trucos.</p><span class="tag" id="a2">LOCKED</span></div><div class="card"><b>COLLECTOR</b><p>Prueba cinco trucos distintos.</p><span class="tag" id="a3">LOCKED</span></div></div></section>
+<section class="panel" id="customize"><div class="panelhead"><h2>CUSTOMIZE</h2><button class="back" onclick="home()">← MENU</button></div><p class="desc">Elige el color de tu lija.</p><input type="color" value="#c7ff35" onchange="document.getElementById('preview').style.background='repeating-linear-gradient(0deg,'+this.value+' 0 2px,#222 2px 4px)'"><div class="playbox" id="preview" style="margin-top:15px"><div class="trickname">YOUR DECK</div>SKATE IT! CUSTOM SERIES</div></section>
+</main><footer><span>SKATE IT! 2.0 — STREET CULTURE</span><span>BUILT TO SKATE</span></footer></div>
+<script>
+const tricks=['OLLIE','NOLLIE','FAKIE','KICKFLIP','HEELFLIP','SHUVIT','POP SHUVIT','FRONT 180','BACK 180','VARIAL FLIP','TRE FLIP','HARD FLIP','LASER FLIP','LATE FLIP','LATE SHUVIT','IMPOSSIBLE','BIGSPIN','360 SHUVIT','50-50 GRIND','BOARDSLIDE','MANUAL'];
+let i=0,score=0,combo=1,landed=0,xp=0,streak=0,seen=new Set(),paid=[false,false,false];
+const el=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));el('home').style.display='none';el(id).classList.add('active');scrollTo(0,0)}
+function home(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));el('home').style.display='block';scrollTo(0,0)}
+function next(){i=(i+1)%tricks.length;el('trick').textContent=tricks[i];el('status').textContent='Listo para patinar.'}
+function land(){let pts=100*combo;score+=pts;landed++;streak++;xp+=50;seen.add(tricks[i]);combo=Math.min(5,combo+1);el('status').textContent='CLEAN LANDING! +'+pts+' PTS';update();next()}
+function bail(){combo=1;streak=0;el('status').textContent='BAIL! Racha reiniciada.';update();next()}
+function update(){if(landed>=3&&!paid[0]){xp+=150;paid[0]=true}if(streak>=3&&!paid[1]){xp+=200;paid[1]=true}if(seen.size>=5&&!paid[2]){xp+=250;paid[2]=true}
+el('score').textContent=score;el('mult').textContent='x'+combo;el('landed').textContent=landed;el('xp').textContent=xp;el('rank').textContent=xp>=1000?'STREET MASTER':xp>=500?'PRO SKATER':xp>=200?'STREET SKATER':'ROOKIE';
+el('m1').textContent=Math.min(landed,3)+'/3';el('m2').textContent=Math.min(streak,3)+'/3';el('m3').textContent=Math.min(seen.size,5)+'/5';el('a1').textContent=landed?'UNLOCKED':'LOCKED';el('a2').textContent=combo>=4?'UNLOCKED':'LOCKED';el('a3').textContent=seen.size>=5?'UNLOCKED':'LOCKED'}
+el('list').innerHTML=tricks.map((t,n)=>'<div class="card"><b>'+t+'</b><p>'+(n<3?'Fundamental':n<10?'Intermediate':'Advanced')+' trick</p><span class="tag">'+(n<3?'BASIC':n<10?'STREET':'PRO')+'</span></div>').join('');
+</script></body></html>
